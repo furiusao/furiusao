@@ -17,11 +17,13 @@
 (async function () {
   // url.txt se actualiza solo cada vez que arranca el túnel; ?t= evita la caché
   try {
-    var r = await fetch('/url.txt?t=' + Date.now(), { cache: 'no-store' });
+    var r = await fetch('url.txt?t=' + Date.now(), { cache: 'no-store' });
     var host = r.ok ? (await r.text()).trim().replace(/^https?:\/\//, '').replace(/\/+$/, '') : '';
     if (host) {
       var app = document.getElementById('app');
-      app.src = 'https://' + host + location.pathname + location.search + location.hash;
+      // en furiusao.github.io/furiusao/ se quita el prefijo /furiusao
+      var ruta = location.hostname.endsWith('github.io') ? location.pathname.replace(/^\/furiusao/, '') : location.pathname;
+      app.src = 'https://' + host + (ruta || '/') + location.search + location.hash;
       app.style.display = 'block';
       document.getElementById('msg').style.display = 'none';
       return;
