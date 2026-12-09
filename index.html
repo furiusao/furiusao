@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FURIUSAO BY TUVI</title>
+<style>
+  body { margin: 0; height: 100vh; display: flex; align-items: center; justify-content: center;
+         background: #111; color: #ddd; font-family: system-ui, sans-serif; }
+  a { color: #7cc4ff; }
+</style>
+</head>
+<body>
+<p id="msg">Conectando…</p>
+<script>
+(async function () {
+  var resto = location.pathname + location.search + location.hash;
+  function ir(host) {
+    host = (host || '').trim().replace(/^https?:\/\//, '').replace(/\/+$/, '');
+    if (!host) return false;
+    location.replace('https://' + host + resto);
+    return true;
+  }
+  try {
+    // url.txt se actualiza solo cada vez que arranca el túnel; ?t= evita la caché
+    var r = await fetch('/url.txt?t=' + Date.now(), { cache: 'no-store' });
+    if (r.ok && ir(await r.text())) return;
+  } catch (e) {}
+  document.getElementById('msg').textContent = 'El servidor no está disponible ahora mismo.';
+})();
+</script>
+</body>
+</html>
